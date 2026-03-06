@@ -50,7 +50,7 @@ These test cases include **positive, negative, and edge case scenarios** to ensu
 
 You can view the detailed manual test cases in:
 
-**Manual_Test_Cases.md**
+[Manual_Test_Cases.md](Manual_Test_Cases.md)
 
 ---
 
