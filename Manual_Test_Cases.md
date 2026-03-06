@@ -1,8 +1,6 @@
 # Task 1: Test Design - AdNabu Test Store
 
 **Target Application:** [AdNabuTestStore](https://adnabu-store-assignment1.myshopify.com/)  
-**Store Password:** `AdNabuQA`  
-**Scope:** Product Search and Add to Cart functional testing.
 
 ---
 

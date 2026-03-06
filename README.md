@@ -1,27 +1,165 @@
-# AdNabu QA Assignment
+# AdNabu Quality Assurance Engineering Assignment
 
-## Project Overview
-This repository contains the manual test cases and automated test script for the AdNabu Test Store.
+This repository contains the complete technical assessment for the QA Engineer position at AdNabu. It includes a high-quality manual test design and a modular automation framework built with Python and Selenium.
 
-## Task 1: Test Design
-Manual test cases for Product Search and Add to Cart can be found in `Manual_Test_Cases.md`.
+---
 
-## Task 2: Test Automation
-The automation script covers the scenario: **Search for a product and add it to the cart.**
+# 🔗 Repository Information
 
-### Tech Stack
-- Python 3.12
-- Selenium WebDriver
-- Pytest
-- Page Object Model (POM) Design Pattern
+Public Link:  
+https://github.com/JayanthRD19/AdNabu-QA-Assignment
 
-### Setup Instructions
-1. Clone the repository: `git clone <your-repo-url>`
-2. Navigate to directory: `cd AdNabu_QA_Assignment`
-3. Install dependencies: `pip install -r requirements.txt`
+---
 
-### How to Run Tests
-To run the automated test and generate an HTML report:
-```bash
+# 📂 Project Structure
+
+The automation framework follows the **Page Object Model (POM)** design pattern, ensuring that locators and test logic are separated for better maintainability.
+
+```
+AdNabu-QA-Assignment/
+├── pages/               # Page Object Model (Locators and Actions)
+│   ├── base_page.py     # Generic methods, explicit waits, and JS click executors
+│   ├── login_page.py    # Shopify password bypass logic
+│   ├── search_page.py   # Product search modal functionality
+│   └── product_page.py  # Product details and Cart validation
+├── tests/               # Test Suite
+│   └── test_add_to_cart.py
+├── Manual_Test_Cases.md # Task 1: Documented manual test scenarios
+├── report.html          # Task 2: Execution report (Self-contained HTML)
+├── requirements.txt     # Python project dependencies
+└── README.md            # Setup and execution documentation
+```
+
+---
+
+# 📝 Manual Test Cases (Task 1)
+
+As part of the assignment, I created **6 well-structured manual test cases** covering the following functionalities:
+
+### Product Search
+- Valid product search
+- Invalid product search
+- Empty search input (edge case)
+
+### Add to Cart
+- Adding a product to the cart successfully
+- Adding multiple quantities
+- Boundary/edge case validation
+
+These test cases include **positive, negative, and edge case scenarios** to ensure proper test coverage.
+
+You can view the detailed manual test cases in:
+
+**Manual_Test_Cases.md**
+
+---
+
+# 🤖 Test Automation (Task 2)
+
+The automated test validates the **end-to-end user flow**:
+
+Search for a product → Open product page → Add the product to the cart
+
+### Key Technical Implementations
+
+**Explicit Waits**
+
+The framework uses `WebDriverWait` to dynamically wait for elements instead of using hardcoded delays.
+
+**Robust Element Interaction**
+
+JavaScript executor (`execute_script`) is used where necessary to handle Shopify UI overlays and sticky elements.
+
+**Page Object Model**
+
+The automation follows a modular **POM architecture**, separating:
+
+- Page locators
+- Page actions
+- Test logic
+
+This improves **maintainability, scalability, and readability**.
+
+---
+
+# 🛠️ Setup and Installation
+
+Follow the steps below to run the project locally.
+
+### 1. Clone the Repository
+
+```
+git clone https://github.com/JayanthRD19/AdNabu-QA-Assignment.git
+cd AdNabu-QA-Assignment
+```
+
+### 2. Install Dependencies
+
+Ensure **Python 3.12+** is installed.
+
+Then install the required packages:
+
+```
+pip install -r requirements.txt
+```
+
+---
+
+# 📌 Prerequisites
+
+Before running the automation:
+
+- Google Chrome browser must be installed
+- The `webdriver-manager` library automatically downloads and configures the correct ChromeDriver
+
+---
+
+# 🚀 How to Run the Automated Tests
+
+Run the following commands in your terminal.
+
+### Step 1 — Set Python Path (Linux/macOS)
+
+```
 export PYTHONPATH=$PYTHONPATH:.
-pytest tests/test_add_to_cart.py --html=report.html --self-contained-html
+```
+
+### Step 2 — Execute Tests and Generate HTML Report
+
+```
+pytest tests/test_add_to_cart.py --html=report.html --self-contained-html -v -s
+```
+
+---
+
+# 📊 Test Reports
+
+Execution results are generated in a **self-contained HTML report**.
+
+Report Name:  
+`report.html`
+
+Location:  
+Project root directory
+
+How to View:
+
+1. Download the file
+2. Open it in any modern web browser
+
+The report contains:
+
+- Test execution logs
+- Pass/Fail status
+- Execution timestamps
+- Detailed execution summary
+
+---
+
+# 👨‍💻 Candidate Information
+
+Name:  
+Jayanth SK
+
+Role:  
+Quality Assurance Engineer (Applicant)
