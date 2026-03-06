@@ -1,51 +1,45 @@
-# Task 1: Test Design - AdNabu Test Store
+# AdNabu QA Assignment – Test Cases
 
-**Target Application:** [AdNabuTestStore](https://adnabu-store-assignment1.myshopify.com/)  
-
----
-
-## 1. Product Search Test Cases
-
-### TC 01: Successful Search with Valid Product Name (Positive)
-*   **Description:** Enter a valid and existing product name (e.g., "Snowboard") in the search bar and submit.
-*   **Expected Results:** 
-    *   System redirects to the search results page.
-    *   A list of products containing the keyword "Snowboard" is displayed.
-    *   The search result count (e.g., "13 results found") is shown accurately.
-
-### TC 02: Search with Non-Existent Product Name (Negative)
-*   **Description:** Enter a string that does not match any product in the store (e.g., "InvalidItem123!@#") and submit.
-*   **Expected Results:** 
-    *   System redirects to the search results page.
-    *   A friendly error message is displayed (e.g., "No results found for...").
-    *   No product cards are visible in the grid.
-
-### TC 03: Empty Search Submission (Edge Case)
-*   **Description:** Click on the search icon/button without entering any text in the search input field.
-*   **Expected Results:** 
-    *   System prevents navigation to a broken page.
-    *   Either the search modal remains open with focus on the input, or it reloads the current page without error.
+**Application Under Test:** https://adnabu-store-assignment1.myshopify.com/  
+**Module:** Product Search & Add to Cart  
 
 ---
 
-## 2. Add to Cart Test Cases
+# 1. Product Search Test Cases
 
-### TC 04: Add In-Stock Product to Cart (Positive)
-*   **Description:** Navigate to an in-stock product page and click the "Add to Cart" button.
-*   **Expected Results:** 
-    *   The product is successfully added to the cart.
-    *   A cart drawer or notification opens to confirm the addition.
-    *   The cart icon reflects the incremented item count.
+| Test Case ID | Title | Preconditions | Test Steps | Expected Result |
+|--------------|------|---------------|------------|----------------|
+| TC01 | Search with Valid Product Name | User is on homepage | 1. Enter **"Snowboard"** in search bar <br> 2. Press Enter | System displays list of relevant products containing the keyword. |
+| TC02 | Search with Partial Product Name | User is on homepage | 1. Enter **"snow"** in search field <br> 2. Press Enter | Products related to the keyword appear in results. |
+| TC03 | Search with Non-Existent Product | User is on homepage | 1. Enter **"InvalidItem123!@#"** <br> 2. Press Enter | System displays **"No results found"** message and no product cards appear. |
+| TC04 | Search Using Special Characters | User is on homepage | 1. Enter **"@#$%^&*"** <br> 2. Submit search | Application handles input safely and displays no results or appropriate message. |
+| TC05 | Empty Search Submission | User is on homepage | 1. Click search button without entering text | System prevents invalid search or reloads page safely without error. |
+| TC06 | Search with Long Input String | User is on homepage | 1. Enter a **200+ character string** <br> 2. Submit search | Application handles input without crashing and shows safe response. |
 
-### TC 05: Attempt to Add "Sold Out" Product (Negative)
-*   **Description:** Navigate to a product marked as "Sold Out" (e.g., "Football Hobby Box") and attempt to add it to the cart.
-*   **Expected Results:** 
-    *   The "Add to Cart" button is either disabled or replaced with a "Sold Out" label.
-    *   User cannot trigger an "Added" event.
-    *   No change in the cart item count.
+---
 
-### TC 06: Add Product with Excessive Quantity (Edge Case)
-*   **Description:** Navigate to a product page, manually enter a very high quantity (e.g., `9999`) in the quantity field, and click "Add to Cart".
-*   **Expected Results:** 
-    *   The system displays a validation error (e.g., "You can only add [X] of this item to your cart").
-    *   The cart does not allow the addition of more units than are currently in inventory.
+# 2. Add to Cart Test Cases
+
+| Test Case ID | Title | Preconditions | Test Steps | Expected Result |
+|--------------|------|---------------|------------|----------------|
+| TC07 | Add In-Stock Product to Cart | Product is available in stock | 1. Navigate to product page <br> 2. Click **Add to Cart** | Product is added successfully and cart count increases. |
+| TC08 | Add Multiple Quantity of Product | Product is available | 1. Select quantity **3** <br> 2. Click **Add to Cart** | Cart reflects correct quantity and total price calculation. |
+| TC09 | Attempt to Add Sold-Out Product | Product is marked Sold Out | 1. Open sold-out product page | Add to Cart button is disabled or replaced with **Sold Out**. |
+| TC10 | Add Product Without Selecting Required Variant | Product has size/color variants | 1. Click **Add to Cart** without selecting variant | System prompts user to select required variant before adding to cart. |
+| TC11 | Add Excessive Quantity | Product is available | 1. Enter quantity **9999** <br> 2. Click **Add to Cart** | System restricts quantity and shows validation message. |
+| TC12 | Rapidly Click Add to Cart | Product page open | 1. Click **Add to Cart** multiple times quickly | System prevents duplicate additions and cart count remains accurate. |
+
+---
+
+# Summary
+
+**Total Test Cases:** 12  
+
+- **Product Search:** 6  
+- **Add to Cart:** 6  
+
+**Coverage Includes:**
+- Positive scenarios  
+- Negative scenarios  
+- Edge cases  
+
