@@ -34,23 +34,29 @@ AdNabu-QA-Assignment/
 
 # 📝 Manual Test Cases (Task 1)
 
-As part of the assignment, I created **6 well-structured manual test cases** covering the following functionalities:
+As part of the assignment, I created **12 well-structured manual test cases** covering the following functionalities:
 
 ### Product Search
 - Valid product search
+- Partial keyword search
 - Invalid product search
+- Special character search
 - Empty search input (edge case)
+- Long input validation (edge case)
 
 ### Add to Cart
-- Adding a product to the cart successfully
+- Adding an in-stock product to the cart
 - Adding multiple quantities
-- Boundary/edge case validation
+- Attempting to add a sold-out product
+- Adding a product without selecting required variants
+- Boundary quantity validation (edge case)
+- Rapid multiple clicks on "Add to Cart" (edge case)
 
-These test cases include **positive, negative, and edge case scenarios** to ensure proper test coverage.
+These test cases include **positive, negative, and edge case scenarios** to ensure strong test coverage of the core e-commerce workflows.
 
-You can view the detailed manual test cases in:
+You can view the detailed manual test cases here:
 
-[Manual_Test_Cases.md](Manual_Test_Cases.md)
+👉 [Manual_Test_Cases.md](Manual_Test_Cases.md)
 
 ---
 
